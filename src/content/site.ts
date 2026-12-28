@@ -49,6 +49,9 @@ export const site = {
     alt: "Portrait of Mahmudul Mashrafe",
   },
 
+  /** Picture for link previews, 1200 by 630. */
+  shareImage: "/images/share.jpg",
+
   availability: {
     label: "Open to research collaborations & product roles",
     tone: "available" as "available" | "busy",
@@ -154,13 +157,10 @@ export const site = {
 } as const;
 
 export const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "research", label: "Research Work" },
+  { id: "home", label: "Island" },
+  { id: "research", label: "Try my research" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
 

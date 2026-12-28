@@ -1059,3 +1059,14 @@ export function getProject(slug: string): Project | undefined {
 export function categoryLabel(id: CategoryId): string {
   return categories.find((c) => c.id === id)?.label ?? id;
 }
+
+const shortTitles: Record<string, string> = {
+  biotherax: "BioTheraX",
+  "eeg-migraine": "Migraine EEG wearable",
+  "awd-irrigation": "Smart rice irrigation",
+};
+
+/** The name to use where a full research title would not fit. */
+export function shortTitle(p: Project): string {
+  return shortTitles[p.slug] ?? p.title;
+}

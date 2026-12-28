@@ -1,37 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Sora, JetBrains_Mono } from "next/font/google";
+import { Anek_Bangla } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
-import { AmbientBackground } from "@/components/portfolio/AmbientBackground";
-import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
-import { SiteHeader } from "@/components/portfolio/SiteHeader";
-import { SiteFooter } from "@/components/portfolio/SiteFooter";
-import { LampPullCord } from "@/components/portfolio/LampPullCord";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 
-const fontSans = Manrope({
+/** Drawn for Bangla and Latin together, with real width and weight axes. */
+const font = Anek_Bangla({
   subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const fontDisplay = Sora({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+  axes: ["wdth"],
+  variable: "--font",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0C0E" },
-  ],
+  themeColor: "#d3ebe6",
   width: "device-width",
   initialScale: 1,
 };
@@ -67,7 +51,7 @@ export const metadata: Metadata = {
     gender: "male",
     images: [
       {
-        url: site.photo.src,
+        url: site.shareImage,
         width: 1200,
         height: 630,
         alt: `${site.name} — Data Science & Product Analyst Portfolio`,
@@ -78,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mahmudul Mashrafe",
     description: site.description,
-    images: [site.photo.src],
+    images: [site.shareImage],
     creator: "@iammashrafe",
     site: "@iammashrafe",
   },
@@ -115,17 +99,12 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body
-        className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-black`}
-      >
-        <AmbientBackground />
-        <ScrollProgress />
-        <LampPullCord />
-        <SiteHeader />
+      <body className={font.variable}>
+        <Header />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter />
+        <Footer />
       </body>
     </html>
   );
