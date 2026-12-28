@@ -700,10 +700,18 @@ export function createWorld({ canvas, pins, night, still, onPick }: WorldOptions
   let picked: number | null = null;
   let w = 1, h = 1, shift = 0, drop = 0, shiftNow = 0, dropNow = 0;
 
+  let quality = 1, slow = 0;
+  /** Draws fewer pixels when a device can't keep up. */
+  function pace(gap: number) {
+    if (still || gap > 200) return;
+    slow = gap > 30 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 40 && quality > 0.5) { quality -= 0.2; slow = 0; resize(); }
+  }
+
   function resize() {
     const r = canvas.parentElement!.getBoundingClientRect();
     w = Math.max(1, r.width); h = Math.max(1, r.height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 1.6 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 1.6 : 1.75) * quality);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     place();
@@ -798,6 +806,7 @@ export function createWorld({ canvas, pins, night, still, onPick }: WorldOptions
   function draw(ms: number) {
     frame = requestAnimationFrame(draw);
     if (!running && !first) return;
+    if (!first) pace(ms - last);
     const dt = Math.min(0.05, (ms - last) / 1000 || 0.016);
     last = ms;
     if (still && !dirty && !first) return;
