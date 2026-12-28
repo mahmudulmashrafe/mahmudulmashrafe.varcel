@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <header>
-        <Link href="/#projects" className="text-link">All projects</Link>
+        <Link href="/work" className="text-link">All projects</Link>
         <h1 data-long={p.fullTitle.length > 70}>{p.fullTitle}</h1>
         <p className="lead">{p.overview}</p>
         <div className="row">

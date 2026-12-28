@@ -52,10 +52,10 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-title">
+    <div className="contact">
       <div className="contact-text">
-        <h2 id="contact-title">Write to me</h2>
-        <p>For a product role, a research idea or an app. I usually answer within a day.</p>
+        <h2>Write to me</h2>
+        <p>I usually answer within a day.</p>
         <p className="contact-lines">
           <a href={site.email.mailto}>{site.email.address}</a>
           <button type="button" className="text-link" onClick={() => navigator.clipboard.writeText(site.email.address).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }, () => {})}>{copied ? "Copied" : "Copy"}</button>
@@ -80,6 +80,6 @@ export function Contact() {
           </p>
         </div>
       </form>
-    </section>
+    </div>
   );
 }

@@ -157,14 +157,11 @@ export const site = {
 } as const;
 
 export const navItems = [
-  { id: "home", label: "Island" },
-  { id: "research", label: "Try my research" },
-  { id: "projects", label: "Projects" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { href: "/#home", label: "Journey" },
+  { href: "/work", label: "Projects" },
+  { href: "/work#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ] as const;
-
-export type NavId = (typeof navItems)[number]["id"];
 
 export function hasVerifiedEmail() {
   return site.email.verified && site.email.address.includes("@");

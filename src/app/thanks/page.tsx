@@ -16,7 +16,7 @@ export default function ThanksPage() {
       <header>
         <h1>Message received</h1>
         <p className="lead">Thank you for writing. I will get back to you soon.</p>
-        <div className="row"><Link href="/" className="button">Back to the island</Link></div>
+        <div className="row"><Link href="/" className="button">Back to the river</Link></div>
       </header>
     </div>
   );

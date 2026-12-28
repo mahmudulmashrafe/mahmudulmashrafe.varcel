@@ -21,7 +21,7 @@ export function Header() {
       <Link href="/#home" className="brand" onClick={() => setOpen(false)}>{site.name}</Link>
       <nav id="site-nav" className="nav" aria-label="Main">
         {navItems.map((n) => (
-          <Link key={n.id} href={`/#${n.id}`} onClick={() => setOpen(false)}>{n.label}</Link>
+          <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</Link>
         ))}
         <a href={site.vcard} target="_blank" rel="noreferrer">VCard</a>
       </nav>
